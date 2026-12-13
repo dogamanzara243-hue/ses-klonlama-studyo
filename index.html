@@ -341,11 +341,24 @@ demo.launch(share=True)</code></pre>
     if (sendScriptBtn) {
       sendScriptBtn.addEventListener("click", () => {
         const txt = document.getElementById("scriptText")?.value.trim() || "";
-        if (!txt) return;
-        const lines = txt.split(/[.!?\n]+/).map(s => s.trim()).filter(Boolean).slice(0, 6);
+        const audioUrl = resultAudio.currentSrc || resultAudio.src || "";
+        if (!txt) return showStatus("Önce seslendirilecek metni yazın.", true);
+        if (!audioUrl || !/^https?:\\/\\//i.test(audioUrl)) return showStatus("Önce seslendirmeyi oluşturun; aktarılabilir MP3 bağlantısı bulunamadı.", true);
+        const lines = txt.split(/[.!?\\n]+/).map(s => s.trim()).filter(Boolean).slice(0, 6);
         const scenes = lines.map(line => ({ img: "", cap: line, dur: 4 }));
         localStorage.setItem("pending_video_scenes_batch", JSON.stringify(scenes));
-        window.location.href = "https://" + window.location.hostname.split(".")[0] + ".github.io/video-studyo/";
+        localStorage.setItem("pending_video_audio", JSON.stringify({
+          url: audioUrl,
+          text: txt,
+          voice: voiceSelect.value,
+          rate: rateInput.value,
+          createdAt: new Date().toISOString()
+        }));
+        sendScriptBtn.disabled = true;
+        sendScriptBtn.textContent = "✅ Metin ve MP3 aktarılıyor…";
+        const portalUrl = "https://dogamanzara243-hue.github.io/egitim-video-studyo/#video";
+        try { window.top.location.href = portalUrl; }
+        catch (e) { window.location.href = portalUrl; }
       });
     }
 
