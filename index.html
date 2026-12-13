@@ -343,7 +343,7 @@ demo.launch(share=True)</code></pre>
         const txt = document.getElementById("scriptText")?.value.trim() || "";
         const audioUrl = resultAudio.currentSrc || resultAudio.src || "";
         if (!txt) return showStatus("Önce seslendirilecek metni yazın.", true);
-        if (!audioUrl || !/^https?:\\/\\//i.test(audioUrl)) return showStatus("Önce seslendirmeyi oluşturun; aktarılabilir MP3 bağlantısı bulunamadı.", true);
+        if (!audioUrl || !/^https?:\/\//i.test(audioUrl)) return showStatus("Önce seslendirmeyi oluşturun; aktarılabilir MP3 bağlantısı bulunamadı.", true);
         const lines = txt.split(/[.!?\\n]+/).map(s => s.trim()).filter(Boolean).slice(0, 6);
         const scenes = lines.map(line => ({ img: "", cap: line, dur: 4 }));
         localStorage.setItem("pending_video_scenes_batch", JSON.stringify(scenes));
